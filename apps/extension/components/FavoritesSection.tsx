@@ -2,6 +2,7 @@ import { Star } from "lucide-react";
 import type { FlatCategory, OpenCategoryFn } from "../lib/types";
 import { CategoryRow } from "./CategoryRow";
 import { EmptyState } from "./EmptyState";
+import { SectionHeader } from "./SectionHeader";
 
 interface FavoritesSectionProps {
   items: FlatCategory[];
@@ -24,11 +25,7 @@ export function FavoritesSection({
 }: FavoritesSectionProps) {
   return (
     <section className="px-2">
-      {showTitle ? (
-        <h2 className="flex items-center gap-2 px-2 pt-3 pb-1 text-xs font-semibold tracking-wide text-[var(--color-muted)] uppercase">
-          <Star className="size-3.5" /> Favorites
-        </h2>
-      ) : null}
+      <SectionHeader icon={Star} title={showTitle ? "Favorites" : undefined} />
       {items.length ? (
         items.map((category) => (
           <CategoryRow
