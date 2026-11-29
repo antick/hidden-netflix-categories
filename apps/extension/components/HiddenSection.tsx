@@ -2,6 +2,7 @@ import { EyeOff } from "lucide-react";
 import type { FlatCategory, OpenCategoryFn } from "../lib/types";
 import { CategoryRow } from "./CategoryRow";
 import { EmptyState } from "./EmptyState";
+import { SectionHeader } from "./SectionHeader";
 
 interface HiddenSectionProps {
   items: FlatCategory[];
@@ -28,24 +29,15 @@ export function HiddenSection({
 }: HiddenSectionProps) {
   return (
     <section className="px-2 pb-4">
-      <div className="flex items-center justify-between px-2 pt-3 pb-1">
-        {showTitle ? (
-          <h2 className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[var(--color-muted)] uppercase">
-            <EyeOff className="size-3.5" /> Hidden ({items.length})
-          </h2>
-        ) : (
-          <span />
-        )}
-        {items.length ? (
-          <button
-            type="button"
-            onClick={onRestoreAll}
-            className="text-xs text-[var(--color-muted)] hover:text-[var(--color-text)] focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:outline-none"
-          >
-            Restore all
-          </button>
-        ) : null}
-      </div>
+      <SectionHeader
+        icon={EyeOff}
+        title={showTitle ? `Hidden (${items.length})` : undefined}
+        action={
+          items.length
+            ? { label: "Restore all", onClick: onRestoreAll }
+            : undefined
+        }
+      />
       {items.length ? (
         items.map((category) => (
           <CategoryRow
