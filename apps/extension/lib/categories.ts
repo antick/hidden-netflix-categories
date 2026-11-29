@@ -64,6 +64,17 @@ export function getDescendantIds(id: string): string[] {
   return ids;
 }
 
+/** Parent ids from the root down to the direct parent of `id`. */
+export function getAncestorIds(id: string): string[] {
+  const ids: string[] = [];
+  let current = byId.get(id);
+  while (current?.parentId) {
+    ids.unshift(current.parentId);
+    current = byId.get(current.parentId);
+  }
+  return ids;
+}
+
 export function isAncestorHidden(id: string, hidden: Set<string>): boolean {
   let current = byId.get(id);
   while (current?.parentId) {

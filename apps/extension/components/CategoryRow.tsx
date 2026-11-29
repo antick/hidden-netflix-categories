@@ -17,6 +17,8 @@ interface CategoryRowProps {
   isFavorite: boolean;
   isHidden: boolean;
   selected?: boolean;
+  /** Marks the category the user opened most recently. */
+  lastOpened?: boolean;
   expandable?: boolean;
   expanded?: boolean;
   onToggleExpand?: () => void;
@@ -31,6 +33,7 @@ export function CategoryRow({
   isFavorite,
   isHidden,
   selected = false,
+  lastOpened = false,
   expandable = false,
   expanded = false,
   onToggleExpand,
@@ -87,6 +90,11 @@ export function CategoryRow({
           {category.parentName ? (
             <span className="truncate">{category.parentName}</span>
           ) : null}
+          {lastOpened ? (
+            <span className="shrink-0 rounded bg-[var(--color-accent)]/15 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-[var(--color-accent-soft)] uppercase">
+              Last opened
+            </span>
+          ) : null}
           {isHidden ? (
             <span className="rounded bg-[var(--color-line)] px-1.5 py-0.5 text-[10px] tracking-wide uppercase">
               Hidden
@@ -99,7 +107,8 @@ export function CategoryRow({
 
   return (
     <div
-      className={`group flex items-center gap-0.5 rounded-lg px-1 py-1.5 ${selected ? "bg-[var(--color-panel)]" : "hover:bg-[var(--color-panel)]"}`}
+      data-last-opened={lastOpened || undefined}
+      className={`group flex items-center gap-0.5 rounded-lg px-1 py-1.5 ${selected || lastOpened ? "bg-[var(--color-panel)]" : "hover:bg-[var(--color-panel)]"} ${lastOpened ? "shadow-[inset_3px_0_0_var(--color-accent)]" : ""}`}
     >
       {expandable ? (
         <button

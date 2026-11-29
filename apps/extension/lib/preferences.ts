@@ -8,6 +8,8 @@ import type {
 export const PREFERENCES_KEY = "preferences";
 export const CURRENT_PREFERENCE_SCHEMA = 1;
 export const RECENT_LIMIT = 10;
+/** Recent categories pinned above the full list in the All tab. */
+export const RECENT_SHORTCUT_LIMIT = 3;
 
 export const DEFAULT_PREFERENCES: ExtensionPreferences = {
   schemaVersion: CURRENT_PREFERENCE_SCHEMA,
