@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
   getAllCategories,
+  getAncestorIds,
   getCategoryById,
   getVisibleTree,
 } from "../lib/categories";
@@ -20,6 +21,7 @@ import { FavoritesSection } from "./FavoritesSection";
 import { HiddenSection } from "./HiddenSection";
 import { type LibraryTab, LibraryTabs } from "./LibraryTabs";
 import { RecentSection } from "./RecentSection";
+import { RecentShortcuts } from "./RecentShortcuts";
 import { SearchInput } from "./SearchInput";
 
 interface CategoryBrowserProps {
@@ -51,6 +53,19 @@ export function CategoryBrowser({
   const [includeHidden, setIncludeHidden] = useState(false);
   const [selected, setSelected] = useState(0);
   const [tab, setTab] = useState<LibraryTab>("all");
+  // Lives here, not in each group, so expansion survives tab switches and
+  // reopening the popup lands on the group holding the last opened category.
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(
+    () => new Set(getAncestorIds(prefs.recentCategories[0] ?? "")),
+  );
+
+  const toggleExpand = useCallback((id: string) => {
+    setExpandedIds((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+  }, []);
 
   const flatById = useMemo(
     () => new Map(getAllCategories().map((item) => [item.id, item])),
@@ -86,6 +101,7 @@ export function CategoryBrowser({
         .filter((item) => !empty.has(item.id)),
     [flatById, prefs.recentCategories, empty],
   );
+  const lastOpenedId = recentItems[0]?.id;
   const hiddenItems = useMemo(
     () =>
       prefs.hiddenCategories
@@ -117,6 +133,11 @@ export function CategoryBrowser({
   const open: OpenCategoryFn = async (id, behavior) => {
     const category = getCategoryById(id);
     if (!category) return;
+    setExpandedIds((current) => {
+      const ancestors = getAncestorIds(id);
+      if (ancestors.every((ancestor) => current.has(ancestor))) return current;
+      return new Set([...current, ...ancestors]);
+    });
     // Navigation can close the popup, so finish saving the selection first.
     await onOpened(id);
     await openNetflixCategory(category.code, behavior);
@@ -248,17 +269,31 @@ export function CategoryBrowser({
             showTitle={false}
           />
         ) : (
-          <section className="px-2">
-            <CategoryList
-              tree={visibleTree}
-              flatById={flatById}
+          <>
+            <RecentShortcuts
+              items={recentItems}
               favorites={favorites}
               hidden={hidden}
               onOpen={open}
               onFavorite={onFavorite}
               onHide={onHide}
+              onSeeAll={() => setTab("recent")}
             />
-          </section>
+            <section className="px-2">
+              <CategoryList
+                tree={visibleTree}
+                flatById={flatById}
+                favorites={favorites}
+                hidden={hidden}
+                expandedIds={expandedIds}
+                lastOpenedId={lastOpenedId}
+                onToggleExpand={toggleExpand}
+                onOpen={open}
+                onFavorite={onFavorite}
+                onHide={onHide}
+              />
+            </section>
+          </>
         )}
       </div>
     </div>
