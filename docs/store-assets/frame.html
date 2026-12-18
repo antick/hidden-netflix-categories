@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Store screenshot frame</title>
+<!--
+  Editable source of the 1280x800 store screenshots.
+  Open as frame.html?shot=<name> and capture at 1280x800, device pixel ratio 1.
+  Each shot places a real capture from captures/ next to a short headline.
+-->
+<style>
+  @font-face {
+    font-family: "Figtree";
+    src: url("../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2");
+    font-weight: 300 900;
+  }
+  :root {
+    --bg: #201c27;
+    --glow: rgba(229, 9, 20, 0.28);
+    --text: #fff8f2;
+    --muted: #c8c0cf;
+    --label: #ff8790;
+    --edge: rgba(255, 255, 255, 0.12);
+  }
+  :root[data-theme="light"] {
+    --bg: #f3eee6;
+    --glow: rgba(229, 9, 20, 0.16);
+    --text: #1d1916;
+    --muted: #5f564f;
+    --label: #be123c;
+    --edge: rgba(29, 25, 22, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(900px 600px at 88% 50%, var(--glow), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Figtree", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 560px;
+    align-items: center;
+    gap: 56px;
+    padding: 0 88px 0 96px;
+    border-bottom: 8px solid #e50914;
+  }
+  .label {
+    margin: 0 0 20px;
+    color: var(--label);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    white-space: pre-line;
+  }
+  .caption {
+    margin: 24px 0 0;
+    max-width: 470px;
+    color: var(--muted);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+  figure {
+    margin: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  figure img {
+    display: block;
+    max-width: 560px;
+    max-height: 700px;
+    border-radius: 18px;
+    border: 1px solid var(--edge);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  /* The popup is 440x620; captures are 2x, shown at 1.13x. */
+  figure img.popup { width: 497px; }
+  /* Options is a full page; show its top part. */
+  figure img.page { width: 560px; height: 700px; object-fit: cover; object-position: top; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <p class="label" id="label"></p>
+    <h1 id="title"></h1>
+    <p class="caption" id="caption"></p>
+  </div>
+  <figure><img id="shot" alt=""></figure>
+</main>
+<script>
+  const SHOTS = {
+    browse: {
+      theme: "dark",
+      label: "Unofficial · Free · Open source",
+      title: "3,000+ hidden\nNetflix genres",
+      caption: "Browse every secret genre code by group, with the ones you opened last pinned on top.",
+      img: "captures/browse.png",
+      kind: "popup",
+    },
+    "last-opened": {
+      theme: "dark",
+      label: "Pick up where you left off",
+      title: "Never lose\nyour place",
+      caption: "The list reopens with your last category expanded and marked. No more digging.",
+      img: "captures/last-opened.png",
+      kind: "popup",
+    },
+    search: {
+      theme: "light",
+      label: "Instant search",
+      title: "Search by\nname or code",
+      caption: "Type a mood, a genre or a number. Open it in this tab or a new one with one click.",
+      img: "captures/search.png",
+      kind: "popup",
+    },
+    favorites: {
+      theme: "dark",
+      label: "Your own shortlist",
+      title: "Star the ones\nyou love",
+      caption: "Keep favorites one tab away, and hide the categories you never want to see.",
+      img: "captures/favorites.png",
+      kind: "popup",
+    },
+    options: {
+      theme: "light",
+      label: "Private by design",
+      title: "Your lists stay\nin your browser",
+      caption: "No account, no tracking, no remote server. Export, import or reset your lists any time.",
+      img: "captures/options.png",
+      kind: "page",
+    },
+  };
+  const name = new URLSearchParams(location.search).get("shot") || "browse";
+  const shot = SHOTS[name];
+  document.documentElement.dataset.theme = shot.theme;
+  document.getElementById("label").textContent = shot.label;
+  document.getElementById("title").textContent = shot.title;
+  document.getElementById("caption").textContent = shot.caption;
+  const img = document.getElementById("shot");
+  img.src = shot.img;
+  img.className = shot.kind;
+  img.alt = shot.title;
+</script>
+</body>
+</html>

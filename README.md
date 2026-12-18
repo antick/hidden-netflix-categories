@@ -10,6 +10,7 @@ An independent, open-source Chrome extension for searching public Netflix genre 
 
 - Search the bundled catalog by name or numeric code, without a remote category API.
 - Open a category in the current tab or a new tab; copy its code or URL.
+- Your last 3 opened categories stay pinned at the top of the list, and the list reopens with the last one expanded and marked.
 - Save favorites, hide categories, and view your last 10 extension selections.
 - Export/import local settings as JSON and reset or restore lists in Options.
 - Switch between light and dark themes.
@@ -19,19 +20,17 @@ The store build uses only the `storage` permission. It does not read Netflix pag
 
 ## Screenshots
 
-### Browse categories
+![Popup in dark theme with recently opened categories pinned above the full category list](docs/store-assets/01-browse.png)
 
-Search by name or genre code, open category links, and keep favorites in the toolbar popup. Shown in dark theme with sample favorites.
+![Popup in dark theme with the Korean group expanded and Korean Crime Thrillers marked as last opened](docs/store-assets/02-last-opened.png)
 
-![Extension popup in dark theme showing category search, favorites, recent selections, hidden categories, and genre links](docs/store-assets/01-browse.png)
+![Popup in light theme showing search results for "thriller" with genre codes and parent groups](docs/store-assets/03-search.png)
 
-### Settings
+![Popup in dark theme showing the Favorites tab with five starred categories](docs/store-assets/04-favorites.png)
 
-Choose a theme, export or import settings, and clear or restore local category lists. Shown in light theme.
+![Settings page in light theme with appearance, backup and local data controls](docs/store-assets/05-options.png)
 
-![Extension settings in light theme showing appearance controls, settings export and import, and local data management](docs/store-assets/04-options.png)
-
-See also the [search screenshot](docs/store-assets/02-search.png) and [favorites screenshot](docs/store-assets/03-favorites.png).
+Screenshots use sample favorites and recent categories.
 
 ## Website
 
