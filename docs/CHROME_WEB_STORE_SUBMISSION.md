@@ -54,7 +54,7 @@ Use the current production UI and synthetic preferences; do not expose personal 
 - Small promotional tile: **440×280**, required.
 - Optional marquee: **1400×560**.
 
-Ready-to-upload images are in [store-assets/](store-assets/README.md): four current 1280×800 screenshots, the 128×128 icon, and a 440×280 promotional tile. Upload them according to that folder's table. The existing files in `docs/screenshots/` are historical reference images with different dimensions and disabled features; do not use them for this listing or advertise automatic empty detection.
+Ready-to-upload images are in [store-assets/](store-assets/README.md): five current 1280×800 screenshots, the 128×128 icon, and a 440×280 promotional tile. Upload them according to that folder's table. The existing files in `docs/screenshots/` are historical reference images with different dimensions and disabled features; do not use them for this listing or advertise automatic empty detection.
 
 Source: [Google's image requirements](https://developer.chrome.com/docs/webstore/images).
 
